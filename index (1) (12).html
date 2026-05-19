@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Drama - Sweet Pink Classical</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fffcfd;
+            color: #5d4a4a;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 18px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #ffe5ec;
+        }
+
+        .logo {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff758f;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 40px;
+        }
+
+        .nav-links a {
+            color: #8a7a7a;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff758f;
+        }
+
+        /* --- HOME / RATING BANNER --- */
+        .rating-banner {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=2025&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .rating-banner h2 {
+            font-size: 4rem;
+            font-family: 'Times New Roman', Times, serif;
+            margin-bottom: 20px;
+            font-style: italic;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .rating-banner p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            line-height: 1.6;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+
+        .stars-icon {
+            color: #ff758f;
+            margin: 0 15px;
+            font-size: 0.8em;
+        }
+
+        /* --- DRAMA SECTION --- */
+        section#drama {
+            padding: 100px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 45px;
+            color: #ff758f;
+            margin-bottom: 60px;
+            font-style: italic;
+        }
+
+        .drama-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.4s ease;
+            border: 1px solid #fff0f3;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 117, 143, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card-info h3 {
+            font-size: 18px;
+            color: #4a4a4a;
+            margin-bottom: 8px;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+        }
+
+        .rating {
+            color: #ffb703;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .btn-watch {
+            padding: 8px 25px;
+            background: #fff0f3;
+            border: 1px solid #ff758f;
+            color: #ff758f;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-watch:hover {
+            background: #ff758f;
+            color: white;
+        }
+
+        /* --- CONTACT SECTION --- */
+        section#contact {
+            padding: 120px 20px;
+            background: #fffcfd;
+        }
+
+        .contact-box {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 60px;
+            background: white;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid #ffe5ec;
+            box-shadow: 0 15px 40px rgba(255, 117, 143, 0.05);
+        }
+
+        .contact-box h2 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #ff758f;
+            font-size: 35px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fffafa;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #7a6a6a;
+            transition: 0.3s;
+            border: 1px solid #fff0f3;
+        }
+
+        .contact-item:hover {
+            background: #ff758f;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .contact-item i {
+            margin-right: 15px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            nav { padding: 15px 30px; }
+            .nav-links li { margin-left: 20px; }
+            .rating-banner h2 { font-size: 2.5rem; }
+            .rating-banner { min-height: 60vh; }
+            section#drama { padding: 60px 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">LovelyDrama.</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#drama">Drama</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="rating-banner">
+        <h2>
+            <i class="fas fa-sparkles stars-icon"></i> 
+            Drama Rating 
+            <i class="fas fa-sparkles stars-icon"></i>
+        </h2>
+        <p>Temukan rating terbaik dan ulasan mendalam untuk koleksi drama favoritmu yang tak terlupakan.</p>
+    </section>
+
+    <section id="drama">
+        <h2 class="section-title">Favorite Collections</h2>
+        <div class="drama-grid">
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/fb/a1/ec/fba1ec9d5a8c8dbb07560f20e7bb1582.jpg" alt="Twinkling Watermelon">
+                <div class="card-info">
+                    <h3>Twinkling Watermelon</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.8</div>
+                    <button class="btn-watch">Nonton</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/id/6/6e/DescendantsoftheSun.jpg" alt="Descendants of the Sun">
+                <div class="card-info">
+                    <h3>Descendants of the Sun</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.8</div>
+                    <button class="btn-watch">Nonton</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9C4grlKTZVPXSLZ4rXSN5ordikz7Qf0s2XQ&s" alt="Crash Landing on You">
+                <div class="card-info">
+                    <h3>Crash Landing on You</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.7</div>
+                    <button class="btn-watch">Nonton</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://d1tgyzt3mf06m9.cloudfront.net/v3-staging/2024/04/review-queen-of-tears-poster-200x300.jpg" alt="Queen of Tears">
+                <div class="card-info">
+                    <h3>Queen of Tears</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.6</div>
+                    <button class="btn-watch">Nonton</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://i1.sndcdn.com/artworks-000156365123-rlyzaa-t500x500.jpg" alt="Reply 1988">
+                <div class="card-info">
+                    <h3>Reply 1988</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.8</div>
+                    <button class="btn-watch">Nonton</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqDYxUvtHyc5pwEP2DEga0dobFu54prGwkCQ&s" alt="Dr. Romantic">
+                <div class="card-info">
+                    <h3>Dr. Romantic</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.8</div>
+                    <button class="btn-watch">Nonton</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRX5nznGxnEfweYh6yATt5tiDIn0le_dzotBA&s"Weak Hero Class 1">
+                <div class="card-info">
+                    <h3>Weak Hero Class 1</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.7</div>
+                    <button class="btn-watch">Nonton</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://m.media-amazon.com/images/M/MV5BZTRlOTc3ZTItMzE3MC00MTExLTg4OWMtNmFiMTAwYTM5ZjMzXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Moon Lovers">
+                <div class="card-info">
+                    <h3>Moon Lovers</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.8</div>
+                    <button class="btn-watch">Nonton</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-box">
+            <h2>Let's Be Friends</h2>
+            <a href="https://www.instagram.com/aulyakysh?igsh=cTk4amJvOG1yaWZj" target="_blank" class="contact-item">
+                <i class="fab fa-instagram"></i>
+                <span>@aulyakysh</span>
+            </a>
+            <a href="https://wa.me/6285718056890" target="_blank" class="contact-item">
+                <i class="fab fa-whatsapp"></i>
+                <span>0857-1805-6890</span>
+            </a>
+            <a href="mailto:hello@lovely.com" class="contact-item">
+                <i class="far fa-envelope"></i>
+                <span>hello@lovely.com</span>
+            </a>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; color: #ffb3c1; font-size: 12px;">
+        &copy; 2026 Designed with Love
+    </footer>
+
+</body>
+</html>
